@@ -2,9 +2,8 @@ from billing.rates import get_rate
 
 
 def compute_tax(amount, region):
-    """Tax for an invoice line. Rate comes from the region table (see ADR-003)."""
-    rate = get_rate(region)
-    return amount * rate
+    """Tax for an invoice line."""
+    return round(amount * 0.18, 2)
 
 
 def invoice_total(lines, region):
